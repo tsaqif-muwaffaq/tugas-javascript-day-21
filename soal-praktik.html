@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>latihan javascript day 21</title>
+</head>
+<body>
+
+<h3>6-7</h3>
+<input type="text" id="username" placeholder="Masukkan username">
+<button onclick="simpanUsername()">simpan</button>
+<button onclick="tampilkanUsername()">tampilkan</button>
+<p id="hasil"></p>
+
+<h3>8-9</h3>
+<input type="text" id="user" placeholder="Username"><br>
+<input type="password" id="pass" placeholder="Password"><br>
+<button onclick="login()">login</button>
+<button onclick="logout()">logout</button>
+
+<h3>10</h3>
+<p id="counter">0</p>
+<button onclick="tambah()">tambah</button>
+
+<h3>11-12</h3>
+<input type="color" id="warna">
+<button onclick="simpanWarna()">simpan warna</button>
+
+<h3>13-14</h3>
+<input type="text" id="barang" placeholder="Nama barang">
+<button onclick="tambahBarang()">tambah</button>
+<ul id="list"></ul>
+
+<h3>15</h3>
+<button onclick="hapusSemua()">Clear All</button>
+
+<h3>16-17</h3>
+<input type="text" id="nama" placeholder="Nama"><br>
+<input type="number" id="umur" placeholder="Umur"><br>
+<input type="email" id="email" placeholder="Email"><br>
+<button onclick="simpanBiodata()">simpan biodata</button>
+<p id="bio"></p>
+
+<h3>18</h3>
+<input type="text" id="baru" placeholder="Username Baru">
+<button onclick="cekBaru()">submit</button>
+<p id="cek"></p>
+
+<h3>19</h3>
+<input type="text" id="ganti" placeholder="Username Baru">
+<button onclick="gantiUsername()">ganti</button>
+
+<h3>20</h3>
+<input type="text" id="rmuser" placeholder="Username"><br>
+<input type="password" id="rmpass" placeholder="Password"><br>
+<label><input type="checkbox" id="remember"> remember me</label>
+<button onclick="rememberLogin()">login</button>
+
+<script>
+// 6
+function simpanUsername() {
+  let u = document.getElementById("username").value;
+  localStorage.setItem("username", u);
+  alert("Username disimpan!");
+}
+
+// 7
+function tampilkanUsername() {
+  let u = localStorage.getItem("username");
+  document.getElementById("hasil").innerText = "Username: " + (u || "Belum ada data");
+}
+
+// 8
+function login() {
+  localStorage.setItem("loginUser", document.getElementById("user").value);
+  localStorage.setItem("loginPass", document.getElementById("pass").value);
+  alert("Login berhasil!");
+}
+
+// 9
+function logout() {
+  localStorage.removeItem("loginUser");
+  localStorage.removeItem("loginPass");
+  alert("Logout berhasil!");
+}
+
+// 10
+let hitung = parseInt(localStorage.getItem("counter")) || 0;
+document.getElementById("counter").innerText = hitung;
+function tambah() {
+  hitung++;
+  localStorage.setItem("counter", hitung);
+  document.getElementById("counter").innerText = hitung;
+}
+
+// 11-12
+function simpanWarna() {
+  let warna = document.getElementById("warna").value;
+  localStorage.setItem("tema", warna);
+  document.body.style.background = warna;
+}
+window.onload = function() {
+  let tema = localStorage.getItem("tema");
+  if (tema) document.body.style.background = tema;
+  tampilkanList();
+  tampilkanBiodata();
+}
+
+// 13-14
+let daftar = JSON.parse(localStorage.getItem("belanja")) || [];
+function tambahBarang() {
+  let b = document.getElementById("barang").value;
+  daftar.push(b);
+  localStorage.setItem("belanja", JSON.stringify(daftar));
+  tampilkanList();
+}
+function tampilkanList() {
+  let ul = document.getElementById("list");
+  ul.innerHTML = "";
+  daftar.forEach(item => {
+    let li = document.createElement("li");
+    li.innerText = item;
+    ul.appendChild(li);
+  });
+}
+
+// 15
+function hapusSemua() {
+  localStorage.clear();
+  location.reload();
+}
+
+// 16-17
+function simpanBiodata() {
+  localStorage.setItem("nama", document.getElementById("nama").value);
+  localStorage.setItem("umur", document.getElementById("umur").value);
+  localStorage.setItem("email", document.getElementById("email").value);
+  alert("Biodata disimpan!");
+}
+function tampilkanBiodata() {
+  let nama = localStorage.getItem("nama");
+  let umur = localStorage.getItem("umur");
+  let email = localStorage.getItem("email");
+  if (nama) document.getElementById("bio").innerText = `${nama}, ${umur} tahun, ${email}`;
+}
+
+// 18
+function cekBaru() {
+  if (localStorage.getItem("username")) {
+    document.getElementById("cek").innerText = "Sudah ada username!";
+  } else {
+    localStorage.setItem("username", document.getElementById("baru").value);
+    document.getElementById("cek").innerText = "Username baru disimpan!";
+  }
+}
+
+// 19
+function gantiUsername() {
+  let baru = document.getElementById("ganti").value;
+  localStorage.setItem("username", baru);
+  alert("Username berhasil diganti!");
+}
+
+// 20
+function rememberLogin() {
+  let user = document.getElementById("rmuser").value;
+  let cek = document.getElementById("remember").checked;
+  if (cek) {
+    localStorage.setItem("rememberUser", user);
+  } else {
+    localStorage.removeItem("rememberUser");
+  }
+  alert("Login diproses!");
+}
+</script>
+
+</body>
+</html>
